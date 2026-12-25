@@ -12,7 +12,7 @@ A desktop-first Minesweeper game with a clean, monochromatic interface, light an
 
 | Dark Mode | Light Mode |
 | :---: | :---: |
-| ![Dark Mode](screenshots/dark-mode.png) | ![Light Mode](screenshots/light-mode.png) |
+| <img src="screenshots/dark-mode.png" width="400" alt="Dark Mode"> | <img src="screenshots/light-mode.png" width="400" alt="Light Mode"> |
 
 ## Features
 
