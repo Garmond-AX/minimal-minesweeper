@@ -4,6 +4,16 @@
 
 A desktop-first Minesweeper game with a clean, monochromatic interface, light and dark themes, retro audio, and offline support. Built with vanilla HTML, CSS, and JavaScript, it runs in the browser or as an installable Progressive Web App (PWA).
 
+## Play online
+
+[Play Minimal Minesweeper](https://garmond-ax.github.io/minimal-minesweeper/)
+
+## Screenshots
+
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![Dark Mode](screenshots/dark-mode.png) | ![Light Mode](screenshots/light-mode.png) |
+
 ## Features
 
 - Classic Minesweeper rules with a guaranteed safe first reveal.
@@ -159,7 +169,14 @@ Minimal Minesweeper is designed primarily for desktop computers with a mouse and
 
 The browser-based game and offline Chromium installation have been tested on CachyOS Linux.
 
+## License
+
+Minimal Minesweeper is distributed under a proprietary software license.
+
+See [LICENSE.txt](LICENSE.txt) for the full license terms.
+
+Copyright © 2026 Garmond-AX.
+
 ## Credits
 
 Project by [Garmond-AX](https://github.com/Garmond-AX).
-
