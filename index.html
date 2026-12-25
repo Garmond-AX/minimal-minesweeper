@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Minimal Minesweeper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151515">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="bar">
+    <select id="level" aria-label="Dificultad">
+      <option value="beginner" data-t="beginner"></option>
+      <option value="intermediate" data-t="intermediate"></option>
+      <option value="expert" data-t="expert"></option>
+      <option value="custom" data-t="custom"></option>
+    </select>
+    <select id="theme" aria-label="Tema">
+      <option value="dark" data-t="dark">Oscuro</option>
+      <option value="light" data-t="light">Claro</option>
+    </select>
+    <button id="statsBtn" data-t="stats"></button>
+    <button id="lang"></button>
+  </header>
+  <div class="bar">
+    <button id="sound"></button>
+    <button id="music"></button>
+    <input type="range" id="vol" min="0" max="100" step="5">
+  </div>
+  <section class="panel">
+    <div class="led" id="mines">000</div>
+    <button id="face" aria-label="Nueva partida">:)</button>
+    <div class="led" id="timer">000</div>
+  </section>
+  <div id="board" role="grid" aria-label="Tablero"></div>
+  <p id="msg"></p>
+  <p class="help" data-t="help"></p>
+  <footer class="copyright">© 2026 Garmond-AX</footer>
+  <dialog id="stats"></dialog>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

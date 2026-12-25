@@ -1,0 +1,17 @@
+Minimal Minesweeper
+Proprietary Software License
+
+Copyright (c) 2026 Garmond-AX.
+All rights reserved.
+
+Permission is granted to download, install, and play this
+software for personal, non-commercial purposes.
+
+Except where permitted by applicable law or the terms of
+the hosting platform, no permission is granted to modify,
+redistribute, republish, sublicense, sell, or commercially
+exploit this software or its protected assets without
+prior written authorization.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED.
