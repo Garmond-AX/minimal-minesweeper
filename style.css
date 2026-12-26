@@ -32,3 +32,12 @@ dialog::backdrop{background:#0009}dialog h2{margin:0 0 10px;font-size:16px}
 table{border-collapse:collapse;margin-bottom:14px}th,td{padding:4px 12px;text-align:right}th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:400}dialog form{display:flex;gap:8px;justify-content:flex-end}
 input[type=range]{width:110px;accent-color:var(--muted);vertical-align:middle}
+
+/* Subtle input feedback, shared by both themes */
+.cell.pressed:not(.open):not(.flag){background:var(--open);filter:none;box-shadow:inset 2px 2px 0 var(--lo),inset -1px -1px 0 var(--hi)}
+.cell.feedback-open{animation:cell-ack 150ms ease-out}
+.cell.feedback-blocked{animation:cell-blocked 160ms ease-out}
+@keyframes cell-ack{0%,100%{filter:none}35%{background:var(--up);box-shadow:inset 0 0 0 1px var(--muted)}}
+@keyframes cell-blocked{0%,100%{transform:translateX(0)}25%{transform:translateX(-1px);outline:1px solid var(--muted);outline-offset:-1px}65%{transform:translateX(1px);outline:1px solid var(--muted);outline-offset:-1px}}
+@keyframes cell-blocked-static{0%,100%{outline:0 solid transparent}40%{outline:1px solid var(--muted);outline-offset:-1px}}
+@media(prefers-reduced-motion:reduce){.cell.feedback-blocked{animation-name:cell-blocked-static}}

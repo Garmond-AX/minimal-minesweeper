@@ -1,5 +1,5 @@
 // Sube el número de versión cuando cambies algún archivo para que se actualice la caché.
-const V = 'buscaminas-v10';
+const V = 'buscaminas-v11';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(

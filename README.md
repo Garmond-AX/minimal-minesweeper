@@ -28,6 +28,15 @@ A desktop-first Minesweeper game with a clean, monochromatic interface, light an
 - Installable PWA with offline support.
 - No framework, package manager, external runtime dependencies, or build step.
 
+## Latest update — v1.0.1
+
+- Visual press feedback on covered cells.
+- Subtle feedback when clicking revealed cells.
+- Brief blocked feedback when clicking flagged cells, with reduced-motion support.
+- Improved cancellation when releasing the mouse outside the board.
+
+This quality-of-life update preserves the original gameplay and existing saved data. Special thanks to Fika Apps for the helpful feedback!
+
 ## Getting started
 
 ### Play in a browser

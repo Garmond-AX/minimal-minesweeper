@@ -304,20 +304,53 @@ function applyTheme() {
 
 // ---------- ratón y teclado ----------
 const B = $('#board');
-let skip = false, lp = null;
-const cellOf = e => { const t = e.target.closest('.cell'); return t ? +t.dataset.i : -1; };
+let skip = false, lp = null, leftHeld = false, pressed = null;
+const cellOf = e => { const t = e.target.closest?.('.cell'); return t && B.contains(t) ? +t.dataset.i : -1; };
+function clearPress() {
+  pressed?.classList.remove('pressed');
+  pressed = null;
+}
+function showPress(i) {
+  const tile = i >= 0 && !over() && !G.open[i] && G.mark[i] !== 1 ? B.children[i] : null;
+  if (tile === pressed) return;
+  clearPress();
+  if (tile) { pressed = tile; tile.classList.add('pressed'); }
+}
+function feedback(i, cls) {
+  const tile = B.children[i]; if (!tile) return;
+  tile.classList.remove('feedback-open', 'feedback-blocked');
+  void tile.offsetWidth; // restart feedback even on rapid repeated clicks
+  tile.classList.add(cls);
+  tile.addEventListener('animationend', () => tile.classList.remove(cls), { once: true });
+}
 B.addEventListener('contextmenu', e => e.preventDefault());
 B.addEventListener('mousedown', e => {
   const i = cellOf(e); if (i < 0) return;
-  if (e.buttons === 3 || e.button === 1) { e.preventDefault(); skip = true; }
-  else if (e.button === 2) toggle(i);
-  else if (e.button === 0 && !over()) $('#face').textContent = ':o';
+  if (e.buttons === 3 || e.button === 1) {
+    e.preventDefault(); skip = true; leftHeld = false; clearPress();
+  } else if (e.button === 2) toggle(i);
+  else if (e.button === 0 && !over()) {
+    leftHeld = true; showPress(i); $('#face').textContent = ':o';
+  }
 });
+addEventListener('mousemove', e => {
+  if (leftHeld && (e.buttons & 1)) showPress(cellOf(e));
+});
+B.addEventListener('mouseleave', clearPress);
 addEventListener('mouseup', e => {
   $('#face').textContent = FACE[G.st];
-  if (skip) { if (!e.buttons) skip = false; return; }
-  const i = e.target.closest && e.target.closest('.cell') ? +e.target.closest('.cell').dataset.i : -1;
-  if (e.button === 0 && i >= 0 && B.contains(e.target)) reveal(i);
+  if (skip) { if (!e.buttons) skip = false; leftHeld = false; clearPress(); return; }
+  if (e.button !== 0) return;
+  const wasHeld = leftHeld;
+  leftHeld = false; clearPress();
+  const i = cellOf(e);
+  if (!wasHeld || i < 0 || over()) return;
+  if (G.open[i]) feedback(i, 'feedback-open');
+  else if (G.mark[i] === 1) feedback(i, 'feedback-blocked');
+  else reveal(i);
+});
+addEventListener('blur', () => {
+  leftHeld = false; skip = false; clearPress(); $('#face').textContent = FACE[G.st];
 });
 B.addEventListener('touchstart', e => {            // pulsación larga = bandera
   const i = cellOf(e); if (i < 0) return;
@@ -325,6 +358,7 @@ B.addEventListener('touchstart', e => {            // pulsación larga = bandera
 }, { passive: true });
 B.addEventListener('touchend', e => { if (lp === 'done') e.preventDefault(); else clearTimeout(lp); lp = null; });
 B.addEventListener('touchmove', () => { clearTimeout(lp); lp = null; });
+B.addEventListener('touchcancel', () => { clearTimeout(lp); lp = null; clearPress(); });
 addEventListener('keydown', e => {
   if (e.key === 'F2' || (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.metaKey && !e.altKey && !/SELECT|INPUT/.test(e.target.tagName))) newGame();
 });
